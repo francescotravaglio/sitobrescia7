@@ -9,7 +9,7 @@ const SHELL = [
 ];
 
 // admin.html non va mai cachato: deve sempre arrivare fresco dalla rete
-const NO_CACHE = ['admin.html', 'import-soci.html'];
+const NO_CACHE = ['admin.html'];
 
 self.addEventListener('install', e => {
     e.waitUntil(
