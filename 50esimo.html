@@ -149,8 +149,8 @@
         <p class="text-white/50 text-xs mt-6" id="countdown-target">Countdown al campo del 50° — 29 maggio 2027</p>
 
         <div class="flex flex-wrap gap-3 justify-center mt-8 text-xs font-semibold">
-            <span class="bg-white/10 rounded-full px-4 py-2"><i class="fas fa-compass text-gold mr-2"></i>18 febbraio 2027 · "Scegliere ancora", San Polo</span>
-            <span class="bg-white/10 rounded-full px-4 py-2"><i class="fas fa-star text-gold mr-2"></i>21 febbraio 2027 · Thinking Day, partenza dei festeggiamenti del 50°</span>
+            <a href="#scegliere-ancora" class="bg-white/10 hover:bg-white/20 transition rounded-full px-4 py-2"><i class="fas fa-compass text-gold mr-2"></i>18 febbraio 2027 · "Scegliere ancora", San Polo</a>
+            <a href="#thinking-day" class="bg-white/10 hover:bg-white/20 transition rounded-full px-4 py-2"><i class="fas fa-star text-gold mr-2"></i>21 febbraio 2027 · Thinking Day, partenza dei festeggiamenti del 50°</a>
         </div>
     </div>
 </div>
@@ -187,48 +187,6 @@
     var timer = setInterval(tick, 1000);
 })();
 </script>
-
-<!-- ── SEZIONE EVENTO "SCEGLIERE ANCORA" ──────────────────────────── -->
-<section class="py-20 bg-white">
-    <div class="max-w-3xl mx-auto px-6 text-center reveal">
-        <div class="text-5xl mb-5">🧭</div>
-        <div class="inline-block bg-blue-50 text-scout text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">Serata di confronto</div>
-        <h2 class="text-3xl md:text-4xl font-black text-scout mb-2">Scegliere ancora</h2>
-        <p class="text-gray-500 text-base italic mb-6 max-w-xl mx-auto">Cinquant'anni di scautismo a San Polo, tra le tre scelte del Patto Associativo.</p>
-        <p class="text-gray-500 text-lg mb-6 max-w-xl mx-auto">Per festeggiare il 50° del Gruppo vi invitiamo a una serata per rimettere al centro ciò che ci tiene insieme da mezzo secolo.</p>
-
-        <div class="flex flex-wrap gap-4 justify-center text-sm font-bold text-scout mb-8">
-            <span class="bg-gray-50 border border-gray-200 rounded-full px-5 py-2.5"><i class="fas fa-calendar-days text-gold mr-2"></i>Giovedì 18 febbraio 2027 · ore 20:30</span>
-            <span class="bg-gray-50 border border-gray-200 rounded-full px-5 py-2.5"><i class="fas fa-location-dot text-gold mr-2"></i>Parrocchia di Sant'Angela Merici, San Polo (BS)</span>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8 text-left">
-            <div class="bg-gray-50 rounded-xl px-4 py-3">
-                <div class="font-black text-scout text-sm">Anna Frattini</div>
-                <div class="text-xs text-gray-500">Assessora alle Politiche Giovanili del Comune di Brescia</div>
-            </div>
-            <div class="bg-gray-50 rounded-xl px-4 py-3">
-                <div class="font-black text-scout text-sm">Francesco Scoppola</div>
-                <div class="text-xs text-gray-500">Presidente del Comitato Nazionale AGESCI</div>
-            </div>
-            <div class="bg-gray-50 rounded-xl px-4 py-3">
-                <div class="font-black text-scout text-sm">Suor Benedetta</div>
-                <div class="text-xs text-gray-500">Comitato Europeo ICCG</div>
-            </div>
-            <div class="bg-gray-50 rounded-xl px-4 py-3">
-                <div class="font-black text-scout text-sm">Rachele Bazoli</div>
-                <div class="text-xs text-gray-500">Modera · Responsabile di Zona Brescia</div>
-            </div>
-        </div>
-
-        <p class="text-gray-400 text-xs mb-6 max-w-xl mx-auto">Serata aperta a capi, genitori, ex scout e a chiunque voglia capire cosa significa, oggi, scegliere di educare. Evento su iscrizione.</p>
-
-        <div class="flex flex-wrap gap-4 justify-center">
-            <a href="https://buonacaccia.agesci.it/Event.aspx?e=26880" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-scout text-white font-black px-6 py-3.5 rounded-full text-sm hover:scale-105 transition-transform shadow-lg"><i class="fas fa-pen mr-1"></i>Iscriviti (censiti AGESCI)</a>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSehAYdhUfBnywyf6z2S9EFzs2AbXupJu1O2IP4Z_RZ6Z68mCg/viewform" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white border-2 border-scout text-scout font-black px-6 py-3.5 rounded-full text-sm hover:scale-105 transition-transform"><i class="fas fa-pen mr-1"></i>Iscriviti (non censiti)</a>
-        </div>
-    </div>
-</section>
 
 <!-- ── SEZIONE EVENTO ──────────────────────────────────────────── -->
 <section class="py-20 bg-gray-50">
@@ -500,6 +458,62 @@
     });
 })();
 </script>
+<!-- ── SEZIONE EVENTO "SCEGLIERE ANCORA" ──────────────────────────── -->
+<section id="scegliere-ancora" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+        <div class="text-5xl mb-5">🧭</div>
+        <div class="inline-block bg-blue-50 text-scout text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">Serata di confronto</div>
+        <h2 class="text-3xl md:text-4xl font-black text-scout mb-2">Scegliere ancora</h2>
+        <p class="text-gray-500 text-base italic mb-6 max-w-xl mx-auto">Cinquant'anni di scautismo a San Polo, tra le tre scelte del Patto Associativo.</p>
+        <p class="text-gray-500 text-lg mb-6 max-w-xl mx-auto">Per festeggiare il 50° del Gruppo vi invitiamo a una serata per rimettere al centro ciò che ci tiene insieme da mezzo secolo.</p>
+
+        <div class="flex flex-wrap gap-4 justify-center text-sm font-bold text-scout mb-8">
+            <span class="bg-gray-50 border border-gray-200 rounded-full px-5 py-2.5"><i class="fas fa-calendar-days text-gold mr-2"></i>Giovedì 18 febbraio 2027 · ore 20:30</span>
+            <span class="bg-gray-50 border border-gray-200 rounded-full px-5 py-2.5"><i class="fas fa-location-dot text-gold mr-2"></i>Parrocchia di Sant'Angela Merici, San Polo (BS)</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8 text-left">
+            <div class="bg-gray-50 rounded-xl px-4 py-3">
+                <div class="font-black text-scout text-sm">Anna Frattini</div>
+                <div class="text-xs text-gray-500">Assessora alle Politiche Giovanili del Comune di Brescia</div>
+            </div>
+            <div class="bg-gray-50 rounded-xl px-4 py-3">
+                <div class="font-black text-scout text-sm">Francesco Scoppola</div>
+                <div class="text-xs text-gray-500">Presidente del Comitato Nazionale AGESCI</div>
+            </div>
+            <div class="bg-gray-50 rounded-xl px-4 py-3">
+                <div class="font-black text-scout text-sm">Suor Benedetta</div>
+                <div class="text-xs text-gray-500">Comitato Europeo ICCG</div>
+            </div>
+            <div class="bg-gray-50 rounded-xl px-4 py-3">
+                <div class="font-black text-scout text-sm">Rachele Bazoli</div>
+                <div class="text-xs text-gray-500">Modera · Responsabile di Zona Brescia</div>
+            </div>
+        </div>
+
+        <p class="text-gray-400 text-xs mb-6 max-w-xl mx-auto">Serata aperta a capi, genitori, ex scout e a chiunque voglia capire cosa significa, oggi, scegliere di educare. Evento su iscrizione.</p>
+
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="https://buonacaccia.agesci.it/Event.aspx?e=26880" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-scout text-white font-black px-6 py-3.5 rounded-full text-sm hover:scale-105 transition-transform shadow-lg"><i class="fas fa-pen mr-1"></i>Iscriviti (censiti AGESCI)</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSehAYdhUfBnywyf6z2S9EFzs2AbXupJu1O2IP4Z_RZ6Z68mCg/viewform" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white border-2 border-scout text-scout font-black px-6 py-3.5 rounded-full text-sm hover:scale-105 transition-transform"><i class="fas fa-pen mr-1"></i>Iscriviti (non censiti)</a>
+        </div>
+    </div>
+</section>
+
+<!-- ── SEZIONE EVENTO "THINKING DAY" (21 febbraio) ────────────────── -->
+<section id="thinking-day" class="py-20 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+        <div class="text-5xl mb-5">⭐</div>
+        <div class="inline-block bg-blue-50 text-scout text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-widest mb-4">Partenza dei festeggiamenti</div>
+        <h2 class="text-3xl md:text-4xl font-black text-scout mb-4">Thinking Day</h2>
+        <div class="flex flex-wrap gap-4 justify-center text-sm font-bold text-scout mb-6">
+            <span class="bg-white border border-gray-200 rounded-full px-5 py-2.5"><i class="fas fa-calendar-days text-gold mr-2"></i>Domenica 21 febbraio 2027 · 9:00-17:00</span>
+            <span class="bg-white border border-gray-200 rounded-full px-5 py-2.5"><i class="fas fa-location-dot text-gold mr-2"></i>Parrocchia di Sant'Angela Merici, San Polo (BS)</span>
+        </div>
+        <p class="text-gray-400 text-base">Presto maggiori informazioni sul programma della giornata.</p>
+    </div>
+</section>
+
 </div><!-- /pagina-50esimo-contenuto -->
 
 <script>
