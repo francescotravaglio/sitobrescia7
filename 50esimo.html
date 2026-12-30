@@ -464,6 +464,24 @@
 // di Firebase): questo controllo deve aspettare l'evento "load" della pagina,
 // altrimenti "window.db" non esiste ancora a questo punto dello script e il
 // controllo verrebbe saltato ogni volta, lasciando la pagina sempre visibile.
+// Scadenza automatica delle pre-registrazioni: 31 dicembre 2026 ore 23:59
+// (ora del dispositivo di chi visita la pagina, stessa logica già usata dal
+// countdown qui sopra). Oltre a questa, resta valido anche l'interruttore
+// manuale "Pre-registrazioni chiuse" da admin.html, per chiuderle prima se
+// serve — le due condizioni si sommano (OR), non serve la data per
+// disattivarlo manualmente in anticipo.
+var scadenzaPreRegistrazioni = new Date(2026, 11, 31, 23, 59, 0).getTime();
+
+function chiudiPreRegistrazioni() {
+    document.getElementById('form-campo50').classList.add('hidden');
+    document.getElementById('c50-success').classList.add('hidden');
+    document.getElementById('c50-chiuso').classList.remove('hidden');
+}
+
+if (Date.now() >= scadenzaPreRegistrazioni) {
+    chiudiPreRegistrazioni();
+}
+
 window.addEventListener('load', function(){
     if (!window.db) return;
     window.db.collection('config').doc('site').get().then(function(doc) {
@@ -473,9 +491,7 @@ window.addEventListener('load', function(){
             document.getElementById('pagina-50esimo-nascosta').classList.remove('hidden');
         }
         if (doc.data().pre_registrazioni_chiuse === true) {
-            document.getElementById('form-campo50').classList.add('hidden');
-            document.getElementById('c50-success').classList.add('hidden');
-            document.getElementById('c50-chiuso').classList.remove('hidden');
+            chiudiPreRegistrazioni();
         }
     }).catch(function(){});
 });
