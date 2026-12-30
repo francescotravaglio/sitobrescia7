@@ -614,6 +614,15 @@
                             <span class="text-sm font-semibold text-gray-700">Sezione visibile sul sito</span>
                         </label>
                         <span id="imp-50esimo-salvato" class="text-xs text-green-600 font-semibold hidden"><i class="fas fa-check"></i> Salvato</span>
+
+                        <hr class="border-gray-100 my-3">
+
+                        <p class="text-xs text-gray-400 -mt-1">Quando scade il periodo di pre-registrazione al campo, attiva questo interruttore: il modulo su "Pre-registrati al campo" viene sostituito da un avviso "Pre-registrazioni chiuse" con un contatto email per informazioni o iscrizioni tardive. Il countdown verso il campo resta visibile come sempre.</p>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="imp-pre-registrazioni-chiuse" onchange="togglePreRegistrazioniChiuse(this.checked)" class="w-5 h-5 accent-scout">
+                            <span class="text-sm font-semibold text-gray-700">Pre-registrazioni chiuse</span>
+                        </label>
+                        <span id="imp-pre-registrazioni-chiuse-salvato" class="text-xs text-green-600 font-semibold hidden"><i class="fas fa-check"></i> Salvato</span>
                     </div>
                 </div>
 
@@ -1885,6 +1894,7 @@ function caricaImpostazioni() {
         document.getElementById('imp-telefono').value = d.telefono || '';
         document.getElementById('imp-email').value = d.email || '';
         document.getElementById('imp-mostra-50esimo').checked = d.mostra_50esimo !== false;
+        document.getElementById('imp-pre-registrazioni-chiuse').checked = d.pre_registrazioni_chiuse === true;
     }).catch(e => console.error('Errore caricaImpostazioni:', e));
     aggiornaStatoMfa();
 }
@@ -1975,6 +1985,20 @@ function toggleMostra50esimo(visibile) {
         .catch(e => {
             console.error('Errore toggleMostra50esimo:', e);
             document.getElementById('imp-mostra-50esimo').checked = !visibile;
+            toast('Errore nel salvataggio.', false);
+        });
+}
+
+function togglePreRegistrazioniChiuse(chiuse) {
+    window.firestoreDb.collection('config').doc('site').set({ pre_registrazioni_chiuse: chiuse }, { merge: true })
+        .then(() => {
+            const ok = document.getElementById('imp-pre-registrazioni-chiuse-salvato');
+            ok.classList.remove('hidden');
+            setTimeout(() => ok.classList.add('hidden'), 2500);
+        })
+        .catch(e => {
+            console.error('Errore togglePreRegistrazioniChiuse:', e);
+            document.getElementById('imp-pre-registrazioni-chiuse').checked = !chiuse;
             toast('Errore nel salvataggio.', false);
         });
 }
